@@ -22,7 +22,7 @@ export function Contact() {
             {profile.socials
               .filter((s) => s.label !== "Email")
               .map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer noopener" className="transition hover:text-white">
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer noopener" className="transition hover:text-fg">
                   {s.label}
                 </a>
               ))}

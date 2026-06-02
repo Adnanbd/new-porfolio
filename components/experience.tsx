@@ -26,14 +26,14 @@ export function Experience() {
                 </div>
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-white">{e.role}</h3>
+                    <h3 className="text-lg font-semibold text-fg">{e.role}</h3>
                     <p className="text-sm text-muted">{e.start} — {e.end}</p>
                   </div>
-                  <p className="text-sm text-white/70">
-                    {e.company} <span className="text-white/40">·</span> {e.location}
+                  <p className="text-sm text-fg/70">
+                    {e.company} <span className="text-fg/40">·</span> {e.location}
                   </p>
                   {e.highlights && e.highlights.length > 0 && (
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-white/75 marker:text-accent">
+                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-fg/75 marker:text-accent">
                       {e.highlights.map((h, j) => (
                         <li key={j}>{h}</li>
                       ))}

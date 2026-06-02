@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const rgb = (v: string) => `rgb(var(${v}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
@@ -9,20 +11,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        bg: rgb("--bg-0"),
+        fg: rgb("--fg"),
+        muted: rgb("--muted"),
         ink: {
-          0: "#06070a",
-          1: "#0c0f15",
-          2: "#141822",
-          3: "#1f2533",
-          4: "#2c3344",
-          5: "#3a4255",
+          0: rgb("--bg-0"),
+          1: rgb("--bg-1"),
+          2: rgb("--bg-2"),
+          3: rgb("--bg-3"),
+          4: rgb("--bg-4"),
+          5: rgb("--bg-5"),
         },
         accent: {
-          DEFAULT: "#7c5cff",
-          soft: "#a18bff",
-          glow: "#c0b1ff",
+          DEFAULT: rgb("--accent"),
+          soft: rgb("--accent-soft"),
+          glow: rgb("--accent-glow"),
         },
-        muted: "#9aa3b8",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
@@ -35,6 +39,7 @@ const config: Config = {
       animation: {
         "fade-up": "fadeUp 0.6s ease-out both",
         shimmer: "shimmer 2.6s linear infinite",
+        "name-shimmer": "nameShimmer 6s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
@@ -44,6 +49,10 @@ const config: Config = {
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
+        },
+        nameShimmer: {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
         },
       },
     },

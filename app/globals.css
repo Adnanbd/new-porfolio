@@ -2,8 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+:root[data-theme="dark"] {
   color-scheme: dark;
+  --bg-0: 6 7 10;
+  --bg-1: 12 15 21;
+  --bg-2: 20 24 34;
+  --bg-3: 31 37 51;
+  --bg-4: 44 51 68;
+  --bg-5: 58 66 85;
+  --fg: 255 255 255;
+  --muted: 154 163 184;
+  --accent: 124 92 255;
+  --accent-soft: 161 139 255;
+  --accent-glow: 192 177 255;
+  --grid-dot: 255 255 255;
+  --grid-dot-alpha: 0.07;
+  --spotlight: 124 92 255;
+  --spotlight-alpha: 0.16;
+  --grain-blend: overlay;
+  --grain-opacity: 0.05;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-0: 251 251 253;
+  --bg-1: 242 244 248;
+  --bg-2: 230 233 240;
+  --bg-3: 212 216 224;
+  --bg-4: 193 198 209;
+  --bg-5: 170 176 191;
+  --fg: 12 15 21;
+  --muted: 91 100 120;
+  --accent: 90 61 240;
+  --accent-soft: 123 98 244;
+  --accent-glow: 169 156 249;
+  --grid-dot: 12 15 21;
+  --grid-dot-alpha: 0.07;
+  --spotlight: 90 61 240;
+  --spotlight-alpha: 0.10;
+  --grain-blend: multiply;
+  --grain-opacity: 0.04;
 }
 
 html {
@@ -11,17 +50,68 @@ html {
 }
 
 body {
-  @apply bg-ink-0 text-white antialiased;
+  @apply bg-bg text-fg antialiased;
   background-image:
-    radial-gradient(1100px 600px at 80% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(124, 92, 255, 0.10), transparent 60%);
+    radial-gradient(1100px 600px at 80% -10%, rgb(var(--accent) / 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgb(var(--accent) / 0.10), transparent 60%);
   background-attachment: fixed;
 }
 
 ::selection {
-  background: rgba(124, 92, 255, 0.35);
+  background: rgb(var(--accent) / 0.35);
   color: #fff;
 }
+
+/* ---------- ambient ---------- */
+
+.amb-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--grid-dot) / var(--grid-dot-alpha)) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+.amb-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -15;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.amb-spot {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 0%),
+    rgb(var(--spotlight) / var(--spotlight-alpha)),
+    transparent 60%
+  );
+  transition: background-position 80ms linear;
+}
+
+@media (pointer: coarse) {
+  .amb-spot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-spot { display: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- components ---------- */
 
 @layer components {
   .container-edge {
@@ -49,7 +139,7 @@ body {
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-4 bg-ink-2/60 px-3 py-1 text-sm text-white/90 backdrop-blur;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-4 bg-ink-2/60 px-3 py-1 text-sm text-fg/90 backdrop-blur;
   }
 
   .card {
@@ -69,6 +159,15 @@ body {
   }
 
   .btn-ghost {
-    @apply border border-ink-4 text-white/90 hover:border-ink-5 hover:bg-ink-2;
+    @apply border border-ink-4 text-fg/90 hover:border-ink-5 hover:bg-ink-2;
+  }
+}
+
+/* ---------- project grid sibling-dim ---------- */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projects-grid:has(article:hover) article:not(:hover) img {
+    filter: grayscale(1) saturate(50%);
+    opacity: 0.55;
   }
 }

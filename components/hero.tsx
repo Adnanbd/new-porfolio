@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/data/profile";
+import { Magnetic } from "@/components/magnetic";
 
 export function Hero() {
   return (
@@ -10,40 +11,48 @@ export function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Open to work
           </p>
           <h1 className="h1 mt-4">
-            Hey, I&apos;m <span className="bg-gradient-to-r from-accent to-accent-glow bg-clip-text text-transparent">{profile.name}</span>.
+            Hey, I&apos;m{" "}
+            <span className="bg-gradient-to-r from-accent via-accent-soft to-accent-glow bg-[length:200%_100%] bg-clip-text text-transparent animate-name-shimmer motion-reduce:animate-none">
+              {profile.name}
+            </span>
+            .
           </h1>
           <p className="lead mt-6 max-w-xl">{profile.bio}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="btn btn-primary">See projects</a>
-            <a
-              href={profile.resume}
-              download
-              className="btn btn-ghost"
-              aria-label="Download CV (PDF)"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            <Magnetic>
+              <a href="#projects" className="btn btn-primary">See projects</a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={profile.resume}
+                download
+                className="btn btn-ghost"
+                aria-label="Download CV (PDF)"
               >
-                <path d="M10 3v10" />
-                <path d="m6 9 4 4 4-4" />
-                <path d="M4 17h12" />
-              </svg>
-              Download CV
-            </a>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M10 3v10" />
+                  <path d="m6 9 4 4 4-4" />
+                  <path d="M4 17h12" />
+                </svg>
+                Download CV
+              </a>
+            </Magnetic>
           </div>
           <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             {profile.socials
               .filter((s) => s.label !== "Email")
               .map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer noopener" className="transition hover:text-white">
-                  {s.label} <span className="text-white/40">·</span> {s.handle}
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer noopener" className="transition hover:text-fg">
+                  {s.label} <span className="text-fg/40">·</span> {s.handle}
                 </a>
               ))}
           </div>

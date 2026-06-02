@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import Script from "next/script";
 import { profile } from "@/data/profile";
+import { DotGrid } from "@/components/ambient/dot-grid";
+import { Grain } from "@/components/ambient/grain";
+import { Spotlight } from "@/components/ambient/spotlight";
+import { CommandPalette } from "@/components/command-palette";
 import "./globals.css";
 
 const sans = Inter({
@@ -32,26 +36,36 @@ export const metadata: Metadata = {
     siteName: profile.domain,
     title: `Hey! I'm ${profile.name}`,
     description: profile.bio,
-    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `Hey! I'm ${profile.name}`,
     description: profile.bio,
-    images: ["/og.jpg"],
   },
   icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06070a",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#06070a" },
+  ],
 };
+
+const FOUC_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FOUC_SCRIPT }} />
+      </head>
       <body>
+        <DotGrid />
+        <Grain />
+        <Spotlight />
         {children}
+        <CommandPalette />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="ga-init" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
