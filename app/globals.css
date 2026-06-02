@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-0 text-white antialiased;
+  background-image:
+    radial-gradient(1100px 600px at 80% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(124, 92, 255, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #fff;
+}
+
+@layer components {
+  .container-edge {
+    @apply mx-auto w-full max-w-container px-6 sm:px-8;
+  }
+
+  .section {
+    @apply scroll-mt-24 py-24 sm:py-32;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-accent-soft;
+  }
+
+  .h1 {
+    @apply font-display text-4xl leading-[1.05] sm:text-6xl lg:text-7xl;
+  }
+
+  .h2 {
+    @apply font-display text-3xl leading-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .lead {
+    @apply text-lg text-muted sm:text-xl;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-4 bg-ink-2/60 px-3 py-1 text-sm text-white/90 backdrop-blur;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-3 bg-ink-1/70 backdrop-blur transition;
+  }
+
+  .card-hover {
+    @apply hover:border-ink-5 hover:bg-ink-2/80;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-soft;
+  }
+
+  .btn-ghost {
+    @apply border border-ink-4 text-white/90 hover:border-ink-5 hover:bg-ink-2;
+  }
+}
