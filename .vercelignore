@@ -1,0 +1,5 @@
+# Keep deploy bundle slim. These stay in the GitHub repo but aren't uploaded to Vercel builds.
+source/
+data/raw/
+PROMPT.md
+.claude/

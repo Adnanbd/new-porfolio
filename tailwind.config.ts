@@ -14,6 +14,7 @@ const config: Config = {
         bg: rgb("--bg-0"),
         fg: rgb("--fg"),
         muted: rgb("--muted"),
+        pop: rgb("--pop"),
         ink: {
           0: rgb("--bg-0"),
           1: rgb("--bg-1"),

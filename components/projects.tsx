@@ -62,11 +62,11 @@ export function Projects() {
           <h2 className="h2 mt-4">Things I&apos;ve shipped.</h2>
         </Reveal>
 
-        <div className="projects-grid mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="projects-grid mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
           {projects.map((p, idx) => (
             <Reveal key={p.id} delay={idx * 80}>
             <article
-              className="group relative isolate transform-gpu overflow-hidden rounded-3xl border border-ink-3 bg-ink-1 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_40px_-22px_rgba(124,92,255,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group relative isolate transform-gpu overflow-hidden rounded-2xl border border-ink-3 bg-ink-1 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_40px_-22px_rgb(var(--accent)/0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-3xl"
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 {p.image && (
@@ -84,7 +84,7 @@ export function Projects() {
 
                 {/* tech pills */}
                 {p.tech.length > 0 && (
-                  <ul className="absolute right-3 top-3 flex max-w-[60%] flex-wrap justify-end gap-1">
+                  <ul className="absolute right-2 top-2 hidden max-w-[60%] flex-wrap justify-end gap-1 sm:right-3 sm:top-3 sm:flex">
                     {p.tech.slice(0, 3).map((t) => (
                       <li
                         key={t}
@@ -97,12 +97,12 @@ export function Projects() {
                 )}
 
                 {/* content overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-display text-2xl leading-tight text-white">{p.name}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-white/75">{p.blurb}</p>
+                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                  <h3 className="font-display text-base leading-tight text-white sm:text-2xl">{p.name}</h3>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-white/75 sm:mt-2 sm:text-sm">{p.blurb}</p>
 
                   {p.links.length > 0 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                       {p.links.map((l) => (
                         <a
                           key={l.href}
@@ -111,14 +111,14 @@ export function Projects() {
                           rel="noreferrer noopener"
                           aria-label={`${p.name} — ${l.label}`}
                           title={l.label}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur transition ${
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-medium backdrop-blur transition sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
                             l.kind === "primary"
                               ? "border-accent/60 bg-accent/20 text-white hover:bg-accent/40"
                               : "border-white/15 bg-white/5 text-white/85 hover:border-white/30 hover:bg-white/10"
                           }`}
                         >
                           <LinkIcon kind={l.kind} />
-                          {l.label}
+                          <span className="hidden sm:inline">{l.label}</span>
                         </a>
                       ))}
                     </div>

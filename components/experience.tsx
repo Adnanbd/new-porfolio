@@ -14,8 +14,8 @@ export function Experience() {
         <ol className="mt-12 space-y-6">
           {experience.map((e, i) => (
             <Reveal key={e.company} delay={i * 90}>
-              <li className="card card-hover grid grid-cols-[auto_1fr] gap-5 p-5 sm:p-6">
-                <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-ink-3 bg-ink-2">
+              <li className="card card-hover grid grid-cols-[auto_1fr] gap-4 p-4 sm:gap-5 sm:p-6">
+                <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-ink-3 bg-ink-2 sm:h-12 sm:w-12 sm:rounded-xl">
                   <Image
                     src={e.logo}
                     alt={`${e.company} logo`}
@@ -24,16 +24,19 @@ export function Experience() {
                     className="object-cover"
                   />
                 </div>
-                <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-fg">{e.role}</h3>
-                    <p className="text-sm text-muted">{e.start} — {e.end}</p>
+                <div className="min-w-0">
+                  <div className="sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-2">
+                    <h3 className="text-base font-semibold text-fg sm:text-lg">{e.role}</h3>
+                    <p className="hidden text-sm text-muted sm:block">{e.start} — {e.end}</p>
                   </div>
-                  <p className="text-sm text-fg/70">
+                  <p className="mt-0.5 text-sm text-fg/75">
                     {e.company} <span className="text-fg/40">·</span> {e.location}
                   </p>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:hidden">
+                    {e.start} — {e.end}
+                  </p>
                   {e.highlights && e.highlights.length > 0 && (
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-fg/75 marker:text-accent">
+                    <ul className="mt-3 list-disc space-y-1 pl-4 text-sm text-fg/75 marker:text-accent sm:pl-5">
                       {e.highlights.map((h, j) => (
                         <li key={j}>{h}</li>
                       ))}

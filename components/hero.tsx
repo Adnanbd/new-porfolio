@@ -1,18 +1,31 @@
-import Image from "next/image";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { experience } from "@/data/experience";
 import { Magnetic } from "@/components/magnetic";
+import { HeroAvatar } from "@/components/hero-avatar";
+
+function Stat({ n, l }: { n: string; l: string }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <span className="font-sans text-base font-semibold normal-case tracking-normal text-fg">{n}</span>
+      <span>{l}</span>
+    </div>
+  );
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Hero() {
   return (
     <section id="home" className="section pt-20 sm:pt-28">
-      <div className="container-edge grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
-        <div className="animate-fade-up">
+      <div className="container-edge grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+        <div className="order-2 animate-fade-up lg:order-1">
           <p className="eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Open to work
           </p>
           <h1 className="h1 mt-4">
             Hey, I&apos;m{" "}
-            <span className="bg-gradient-to-r from-accent via-accent-soft to-accent-glow bg-[length:200%_100%] bg-clip-text text-transparent animate-name-shimmer motion-reduce:animate-none">
+            <span className="bg-gradient-to-r from-accent via-pop to-accent-glow bg-[length:200%_100%] bg-clip-text text-transparent animate-name-shimmer motion-reduce:animate-none">
               {profile.name}
             </span>
             .
@@ -56,20 +69,18 @@ export function Hero() {
                 </a>
               ))}
           </div>
+
+          <dl className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            <Stat n="4+" l="years · Flutter" />
+            <span className="text-fg/20">·</span>
+            <Stat n={pad(projects.length)} l="projects" />
+            <span className="text-fg/20">·</span>
+            <Stat n={pad(experience.length)} l="companies" />
+          </dl>
         </div>
 
-        <div className="relative mx-auto aspect-square w-64 sm:w-80 lg:w-full lg:max-w-sm">
-          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-to-br from-accent/30 via-accent/10 to-transparent blur-3xl" />
-          <div className="relative h-full w-full overflow-hidden rounded-full border border-ink-3">
-            <Image
-              src={profile.avatar}
-              alt={profile.name}
-              fill
-              priority
-              sizes="(min-width: 1024px) 384px, 320px"
-              className="object-cover"
-            />
-          </div>
+        <div className="order-1 lg:order-2">
+          <HeroAvatar src={profile.avatar} alt={profile.name} />
         </div>
       </div>
     </section>

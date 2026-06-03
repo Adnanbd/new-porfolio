@@ -15,10 +15,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           padding: 80,
-          color: "white",
+          color: "#F5E8D8",
           fontFamily: "system-ui",
-          backgroundColor: "#06070a",
-          backgroundImage: "linear-gradient(135deg, #06070a 0%, #1a1340 55%, #4a2db3 100%)",
+          backgroundColor: "#1C1C1C",
+          backgroundImage:
+            "linear-gradient(135deg, #1C1C1C 0%, #2a2218 50%, #5a3d0a 100%)",
         }}
       >
         <div
@@ -27,7 +28,7 @@ export default function OpenGraphImage() {
             fontSize: 22,
             letterSpacing: 6,
             textTransform: "uppercase",
-            color: "#c0b1ff",
+            color: "#DAA520",
             fontWeight: 600,
           }}
         >
@@ -41,7 +42,7 @@ export default function OpenGraphImage() {
             fontSize: 116,
             lineHeight: 1.02,
             fontWeight: 700,
-            backgroundImage: "linear-gradient(90deg, #ffffff, #c0b1ff)",
+            backgroundImage: "linear-gradient(90deg, #DAA520, #FF6F61, #FFB07A)",
             backgroundClip: "text",
             color: "transparent",
           }}
@@ -54,7 +55,7 @@ export default function OpenGraphImage() {
             display: "flex",
             marginTop: 28,
             fontSize: 38,
-            color: "rgba(255,255,255,0.78)",
+            color: "rgba(245,232,216,0.82)",
             maxWidth: 900,
             lineHeight: 1.25,
           }}
@@ -69,7 +70,7 @@ export default function OpenGraphImage() {
               alignItems: "center",
               gap: 12,
               fontSize: 22,
-              color: "rgba(255,255,255,0.72)",
+              color: "rgba(245,232,216,0.78)",
             }}
           >
             <span
@@ -82,7 +83,7 @@ export default function OpenGraphImage() {
             />
             Open to work
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "rgba(255,255,255,0.55)" }}>
+          <div style={{ display: "flex", fontSize: 22, color: "rgba(245,232,216,0.6)" }}>
             {profile.email}
           </div>
         </div>

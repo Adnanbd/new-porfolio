@@ -5,44 +5,48 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-0: 6 7 10;
-  --bg-1: 12 15 21;
-  --bg-2: 20 24 34;
-  --bg-3: 31 37 51;
-  --bg-4: 44 51 68;
-  --bg-5: 58 66 85;
-  --fg: 255 255 255;
-  --muted: 154 163 184;
-  --accent: 124 92 255;
-  --accent-soft: 161 139 255;
-  --accent-glow: 192 177 255;
-  --grid-dot: 255 255 255;
-  --grid-dot-alpha: 0.07;
-  --spotlight: 124 92 255;
-  --spotlight-alpha: 0.16;
+  --bg-0: 28 28 28;          /* #1C1C1C soft black */
+  --bg-1: 38 36 33;
+  --bg-2: 48 45 40;
+  --bg-3: 64 60 53;
+  --bg-4: 84 78 67;
+  --bg-5: 110 102 88;
+  --fg: 245 232 216;         /* #F5E8D8 warm beige */
+  --muted: 188 171 149;
+  --accent: 218 165 32;      /* #DAA520 gold (primary) */
+  --accent-soft: 232 155 60; /* peach mid */
+  --accent-glow: 255 176 122;/* warm peach */
+  --pop: 255 111 97;         /* #FF6F61 coral */
+  --accent-hover: 255 69 0;  /* #FF4500 burnt orange */
+  --grid-dot: 245 232 216;
+  --grid-dot-alpha: 0.06;
+  --spotlight: 218 165 32;
+  --spotlight-alpha: 0.08;
   --grain-blend: overlay;
-  --grain-opacity: 0.05;
+  --grain-opacity: 0.06;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-0: 251 251 253;
-  --bg-1: 242 244 248;
-  --bg-2: 230 233 240;
-  --bg-3: 212 216 224;
-  --bg-4: 193 198 209;
-  --bg-5: 170 176 191;
-  --fg: 12 15 21;
-  --muted: 91 100 120;
-  --accent: 90 61 240;
-  --accent-soft: 123 98 244;
-  --accent-glow: 169 156 249;
-  --grid-dot: 12 15 21;
+  --bg-0: 251 246 238;       /* warm cream */
+  --bg-1: 243 236 224;
+  --bg-2: 233 223 206;
+  --bg-3: 216 202 176;
+  --bg-4: 184 169 140;
+  --bg-5: 138 124 99;
+  --fg: 43 33 24;            /* deep warm brown */
+  --muted: 122 105 81;
+  --accent: 184 134 26;      /* deeper gold for AA on cream */
+  --accent-soft: 204 127 45;
+  --accent-glow: 224 142 58;
+  --pop: 226 85 72;          /* deeper coral */
+  --accent-hover: 214 58 0;
+  --grid-dot: 43 33 24;
   --grid-dot-alpha: 0.07;
-  --spotlight: 90 61 240;
-  --spotlight-alpha: 0.10;
+  --spotlight: 184 134 26;
+  --spotlight-alpha: 0.06;
   --grain-blend: multiply;
-  --grain-opacity: 0.04;
+  --grain-opacity: 0.05;
 }
 
 html {
@@ -51,10 +55,6 @@ html {
 
 body {
   @apply bg-bg text-fg antialiased;
-  background-image:
-    radial-gradient(1100px 600px at 80% -10%, rgb(var(--accent) / 0.16), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgb(var(--accent) / 0.10), transparent 60%);
-  background-attachment: fixed;
 }
 
 ::selection {
@@ -71,12 +71,35 @@ body {
   pointer-events: none;
   background-image: radial-gradient(
     circle,
-    rgb(var(--grid-dot) / var(--grid-dot-alpha)) 1px,
+    rgb(var(--grid-dot) / 0.045) 1px,
     transparent 1.5px
   );
   background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+.amb-grid-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: -19;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--accent) / 0.32) 1.1px,
+    transparent 1.7px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(
+    circle 240px at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.22) 55%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    circle 240px at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.22) 55%,
+    transparent 82%
+  );
 }
 
 .amb-grain {
@@ -89,25 +112,12 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
-.amb-spot {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background: radial-gradient(
-    600px circle at var(--mx, 50%) var(--my, 0%),
-    rgb(var(--spotlight) / var(--spotlight-alpha)),
-    transparent 60%
-  );
-  transition: background-position 80ms linear;
-}
-
 @media (pointer: coarse) {
-  .amb-spot { display: none; }
+  .amb-grid-cursor { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .amb-spot { display: none; }
+  .amb-grid-cursor { display: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -155,7 +165,10 @@ body {
   }
 
   .btn-primary {
-    @apply bg-accent text-white hover:bg-accent-soft;
+    @apply bg-accent text-white;
+  }
+  .btn-primary:hover {
+    background-color: rgb(var(--accent-hover));
   }
 
   .btn-ghost {

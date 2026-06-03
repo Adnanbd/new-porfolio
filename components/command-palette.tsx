@@ -102,6 +102,7 @@ export function CommandPalette() {
       { id: "go-projects",   label: "Jump to Projects",   group: "Jump", keywords: "work portfolio", run: () => smoothScrollTo("#projects") },
       { id: "go-skills",     label: "Jump to Skills",     group: "Jump", keywords: "stack tech", run: () => smoothScrollTo("#skills") },
       { id: "go-contact",    label: "Jump to Contact",    group: "Jump", keywords: "email get in touch", run: () => smoothScrollTo("#contact") },
+      { id: "go-now",        label: "Open /now",          hint: "current focus", group: "Jump", keywords: "now current update status focus", run: () => { window.location.href = "/now"; } },
       { id: "copy-email",    label: "Copy email address", hint: profile.email, group: "Action", keywords: "mail clipboard", run: () => copyToClipboard(profile.email) },
       { id: "send-email",    label: "Email me",           hint: profile.email, group: "Action", keywords: "mailto contact", run: () => { window.location.href = `mailto:${profile.email}`; } },
       { id: "download-cv",   label: "Download CV (PDF)",  group: "Action", keywords: "resume pdf", run: () => downloadFile(profile.resume, "Shoeb_Adnan.pdf") },

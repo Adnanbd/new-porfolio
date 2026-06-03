@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Fraunces } from "next/font/google";
-import Script from "next/script";
+import { Analytics } from "@vercel/analytics/react";
 import { profile } from "@/data/profile";
 import { DotGrid } from "@/components/ambient/dot-grid";
 import { Grain } from "@/components/ambient/grain";
 import { Spotlight } from "@/components/ambient/spotlight";
 import { CommandPalette } from "@/components/command-palette";
+import { SkipLink } from "@/components/skip-link";
+import { JsonLd } from "@/components/json-ld";
 import "./globals.css";
 
 const sans = Inter({
@@ -21,8 +23,6 @@ const display = Fraunces({
   axes: ["opsz"],
 });
 
-const GA_ID = "G-HBB5H8CECM";
-
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     template: `%s — ${profile.name}`,
   },
   description: profile.bio,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: profile.url,
@@ -47,8 +48,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#06070a" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf6ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1c1c" },
   ],
 };
 
@@ -59,20 +60,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: FOUC_SCRIPT }} />
+        <JsonLd />
       </head>
       <body>
+        <SkipLink />
         <DotGrid />
         <Grain />
         <Spotlight />
         {children}
         <CommandPalette />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="ga-init" strategy="afterInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-        `}</Script>
+        <Analytics />
       </body>
     </html>
   );
