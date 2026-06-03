@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
             lineHeight: 1.25,
           }}
         >
-          {profile.role} · Backend Integration · Bangladesh
+          {profile.role} · Bangladesh
         </div>
 
         <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 28 }}>
