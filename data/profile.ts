@@ -22,7 +22,7 @@ export const profile = {
     { label: "GitHub",   href: "https://github.com/Adnanbd",                       handle: "@Adnanbd" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/md-shoeb-adnan/",      handle: "md-shoeb-adnan" },
     { label: "YouTube",  href: "https://www.youtube.com/@md.shoebadnan2579",       handle: "@md.shoebadnan2579" },
-    { label: "Facebook", href: "https://www.facebook.com/adnan.shoeb.khan",        handle: "adnan.shoeb.khan" },
+    { label: "WhatsApp", href: "https://wa.me/8801748214521",                      handle: "+880 1748 214521" },
     { label: "Email",    href: "mailto:shoeb.adnan.cse@gmail.com",                 handle: "shoeb.adnan.cse@gmail.com" },
   ] satisfies Social[],
 } as const;
