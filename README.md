@@ -1,8 +1,8 @@
-# shoebadnan.xyz
+# Md. Shoeb Adnan — Portfolio
 
 Personal portfolio of **Md. Shoeb Adnan** — Flutter Developer based in Dhaka, Bangladesh.
 
-Production: <https://shoebadnan.xyz>
+Production: <https://shoebadnan.vercel.app>
 
 ## Stack
 
@@ -58,18 +58,27 @@ source/                 archived previous Flutter portfolio (excluded from deplo
 
 ## Deploy runbook
 
-1. **GitHub** — push this repo to a new GitHub repository.
+1. **GitHub** — create an empty repo, push this code:
+   ```bash
+   git remote add origin git@github.com:<you>/<repo>.git
+   git push -u origin main
+   ```
 2. **Vercel** — sign in → *Add New… → Project* → import the GitHub repo. Defaults work; no env vars.
-3. **Custom domain** — Vercel project → *Settings → Domains* → add `shoebadnan.xyz`. Set the DNS records Vercel shows at your registrar (typically `A 76.76.21.21` + `CNAME cname.vercel-dns.com`).
+3. **Note the URL Vercel assigns** (e.g. `your-project-name.vercel.app`) and update `data/profile.ts`:
+   ```ts
+   domain: "your-project-name.vercel.app",
+   url: "https://your-project-name.vercel.app",
+   ```
+   Commit + push. Vercel redeploys automatically. This fixes `og:url`, the canonical link, JSON-LD, and the sitemap.
 4. **Enable Vercel Analytics** — Project → *Analytics* tab → *Enable*. Cookieless; no consent banner needed.
-5. **Google Search Console** — <https://search.google.com/search-console> → add `shoebadnan.xyz` → verify (DNS TXT or HTML file) → submit `https://shoebadnan.xyz/sitemap.xml`.
+5. **(Later) Custom domain** — Vercel project → *Settings → Domains* → add `<your-domain>` and follow the DNS instructions. Then update `data/profile.ts` again to the real domain.
 6. **Validate (post-deploy)**
    - <https://www.opengraph.xyz/> — OG preview
    - <https://cards-dev.twitter.com/validator> — Twitter card
    - <https://www.linkedin.com/post-inspector/> — LinkedIn preview
-   - <https://securityheaders.com/?q=shoebadnan.xyz> — target grade ≥ A
-   - <https://pagespeed.web.dev/?url=shoebadnan.xyz> — target Perf ≥ 90, A11y ≥ 95
-7. **DNS for email** (optional) — if you use a custom-domain inbox at `shoebadnan.xyz`, configure MX records via your registrar.
+   - <https://securityheaders.com/> — target grade ≥ A
+   - <https://pagespeed.web.dev/> — target Perf ≥ 90, A11y ≥ 95
+7. **(Optional) Google Search Console** — only worth doing after you own a custom domain. Vercel-default URLs aren't usually worth indexing.
 
 ## License
 

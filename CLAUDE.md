@@ -47,5 +47,5 @@ Target is Vercel. `next start` is also fine for any Node host. There is no custo
 
 ## Repository context
 
-- Owner: Md. Shoeb Adnan — Flutter developer. Production domain: `shoebadnan.xyz`.
+- Owner: Md. Shoeb Adnan — Flutter developer. Production URL is the Vercel-assigned subdomain (set in `data/profile.ts`); domain can be swapped later.
 - The previous Firebase project (`my-portfolio-data-387463278`) is still live at `https://my-portfolio-data-387463278.web.app/`. Its Firestore `experience` collection is public-read; `Projects` / `Skills` collections are locked. If those rules are opened, content can be re-pulled via Firestore REST and used to refill `data/projects.ts` / `data/skills.ts`.

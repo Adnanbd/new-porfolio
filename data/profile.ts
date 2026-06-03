@@ -14,8 +14,8 @@ export const profile = {
   email: "shoeb.adnan.cse@gmail.com",
   phone: "+880 1748 214521",
   location: "Dhaka, Bangladesh",
-  domain: "shoebadnan.xyz",
-  url: "https://www.shoebadnan.xyz",
+  domain: "shoebadnan.vercel.app",
+  url: "https://shoebadnan.vercel.app",
   avatar: "/img-mine.jpg",
   resume: "/Shoeb_Adnan.pdf",
   socials: [
